@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACR Calculator</title>
+  <style>
+    body{margin:0;background:#f2f6fb;font-family:Arial,Helvetica,sans-serif;color:#172033}
+    .page{max-width:460px;margin:0 auto;padding:18px}
+    .top{background:linear-gradient(135deg,#0f766e,#0b4f49);color:#fff;border-radius:24px;padding:24px 16px;text-align:center;box-shadow:0 12px 28px rgba(15,118,110,.25)}
+    h1{margin:0;font-size:30px}
+    .card{margin-top:16px;background:#fff;border-radius:22px;padding:18px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+    .formula{background:#f8fafc;border:1px solid #dbe3ea;border-radius:16px;padding:13px;text-align:center;font-weight:700;margin-bottom:16px}
+    label{display:block;margin-top:14px;margin-bottom:8px;font-weight:700;font-size:16px}
+    input{width:100%;box-sizing:border-box;padding:16px;border:1px solid #cbd5e1;border-radius:16px;font-size:24px;text-align:center;outline:none}
+    input:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+    button{width:100%;margin-top:18px;border:0;border-radius:16px;padding:16px;background:#0f766e;color:#fff;font-size:22px;font-weight:800}
+    .result{margin-top:18px;background:#ecfeff;border:1px solid #99f6e4;border-radius:20px;padding:18px;text-align:center}
+    .caption{color:#475569;font-weight:700}
+    #result{font-size:46px;font-weight:900;margin:8px 0}
+    #status{display:inline-block;margin-top:12px;padding:10px 18px;border-radius:999px;font-size:20px;font-weight:800}
+    .waiting{background:#e5e7eb;color:#374151}
+    .normal{background:#dcfce7;color:#047857}
+    .high{background:#fee2e2;color:#b91c1c}
+    .invalid{background:#fee2e2;color:#b91c1c}
+    .info{margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:12px;line-height:1.8;font-size:15px}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <h1>ACR Calculator</h1>
+    </div>
+
+    <div class="card">
+      <div class="formula">ACR = Microalbumin × 1000 ÷ Urine Creatinine</div>
+
+      <label for="albumin">Microalbumin Urine</label>
+      <input id="albumin" type="number" step="any" inputmode="decimal" placeholder="Example: 12.5">
+
+      <label for="creatinine">Urine Creatinine</label>
+      <input id="creatinine" type="number" step="any" inputmode="decimal" placeholder="Example: 850">
+
+      <button type="button" onclick="calculateACR()">Calculate</button>
+
+      <div class="result">
+        <div class="caption">ACR Result</div>
+        <div id="result">--</div>
+        <div class="caption">mg/mmol</div>
+        <div id="status" class="waiting">Waiting</div>
+      </div>
+
+      <div class="info">
+        <b>Normal Range:</b> Less than 30 mg/mmol<br>
+        <b>Unit:</b> mg/mmol<br>
+        <b>Formula:</b> Microalbumin × 1000 / Urine Creatinine
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculateACR(){
+      const albumin = Number(document.getElementById("albumin").value);
+      const creatinine = Number(document.getElementById("creatinine").value);
+      const result = document.getElementById("result");
+      const status = document.getElementById("status");
+
+      if (!albumin && !creatinine) {
+        result.textContent = "--";
+        status.textContent = "Waiting";
+        status.className = "waiting";
+        return;
+      }
+
+      if (isNaN(albumin) || isNaN(creatinine) || creatinine <= 0) {
+        result.textContent = "--";
+        status.textContent = "Invalid Input";
+        status.className = "invalid";
+        return;
+      }
+
+      const acr = (albumin * 1000) / creatinine;
+      result.textContent = acr.toFixed(2);
+
+      if (acr < 30) {
+        status.textContent = "Normal";
+        status.className = "normal";
+      } else {
+        status.textContent = "High";
+        status.className = "high";
+      }
+    }
+
+    document.getElementById("albumin").addEventListener("input", calculateACR);
+    document.getElementById("creatinine").addEventListener("input", calculateACR);
+  </script>
+</body>
+</html>
